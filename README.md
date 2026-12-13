@@ -1,6 +1,12 @@
-# Hi, I'm Charles 👋
+# Hi, I'm Emeka Charles Oguejiofor 👋
 
-I'm a platform engineer. I build Kubernetes platforms that teams can use on their own: GitOps delivery, single sign-on, multi-tenancy, policy, observability and backups, with a particular interest in healthcare systems.
+**Cloud & Platform Engineer | DevOps | Healthcare Technology**
+
+I build Kubernetes platforms that teams can use on their own: GitOps delivery, single sign-on, multi-tenancy, policy, observability and backups.
+
+**Background.** Biochemistry, then an MSc in Digital Health. Now I engineer the platforms that healthcare software runs on, currently in cloud-native infrastructure and platform operations at MeDIC.
+
+**Digital health.** I focus on HL7 FHIR, interoperability between clinical systems, and platforms for health data analytics. [Snowstorm-Terminology-Server](https://github.com/charlmex/Snowstorm-Terminology-Server) is the public example: a SNOMED CT and FHIR terminology service run as a hardened platform service. I'm also working on an unpublished FHIR R4 health analytics project for patient-level indexing and cohort discovery.
 
 Everything here runs. Each Kubernetes project comes up on a laptop with [kind](https://kind.sigs.k8s.io/), and CI deploys it to a fresh cluster on every change, so what the README says is what actually happens. I also write down **why** each choice was made, not just the commands.
 
@@ -44,8 +50,12 @@ flowchart LR
 - **Ingress:** Traefik, cert-manager
 - **AWS:** ECS Fargate, ECR, ALB, API Gateway, DynamoDB, SSM Parameter Store, IAM, CloudWatch
 - **CI:** GitHub Actions, deploying every change to a throwaway kind cluster
-- **Healthcare:** SNOMED CT, FHIR R4, Snowstorm
+- **Healthcare:** HL7 FHIR R4, SNOMED CT, Snowstorm, Elasticsearch
+
+## Currently learning
+
+AWS and Terraform, internal developer platforms, and data platforms for healthcare.
 
 ## Get in touch
 
-Questions or feedback on any of these? Open an issue on the repo it's about.
+I'm always happy to talk about platform engineering, DevOps and healthcare technology. Questions or feedback on a project? Open an issue on its repo.
