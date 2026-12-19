@@ -1,10 +1,10 @@
 # Hi, I'm Emeka Charles Oguejiofor 👋
 
-**Platform Engineer | Kubernetes | DevSecOps and Platform Security | Healthcare Technology**
+**Platform & DevSecOps Engineer | Kubernetes | Platform Security | Healthcare Technology**
 
 I build and secure Kubernetes platforms that teams can use on their own: GitOps delivery, single sign-on, least-privilege access, admission policy, supply-chain controls, observability and backups.
 
-**At work.** Platform Engineer at the Medical Data Integration Center (MeDIC), LMU Munich, since 2023. I run on-premises Kubernetes (RKE2 and Rancher) across development, testing and production on two isolated networks, with GitOps delivery through ArgoCD, multi-cluster monitoring, policy enforcement with Kyverno, and security scanning with Trivy and Kubescape. I led the cluster migration from RKE1 to RKE2 with no data loss.
+**Experience.** 3+ years building and running production Kubernetes for healthcare and clinical research systems: on-premises clusters (RKE2, Rancher) across development, testing and production, GitOps delivery with ArgoCD, multi-cluster monitoring, admission policy with Kyverno, vulnerability and configuration scanning with Trivy and Kubescape, GitLab CI/CD, and Helm charts that move vendor applications from Docker Compose to Kubernetes. The projects below show the same work in public, tested in CI.
 
 **Background.** Biochemistry, then an MSc in Digital Health. I focus on HL7 FHIR, SNOMED CT and platforms for health data, and I'm working on an unpublished FHIR R4 analytics project for patient-level indexing and cohort discovery.
 
@@ -14,7 +14,7 @@ Everything public here runs. Each Kubernetes project comes up on a laptop with [
 
 | If you want to... | Go to |
 |---|---|
-| **See a complete platform** you can bring up with one command | [k8s-platform-bootstrap](https://github.com/charlmex/k8s-platform-bootstrap): ArgoCD ApplicationSets across dev, staging and prod, Keycloak SSO, Kyverno with keyless image signature checks, External Secrets, Trivy, Prometheus, Loki, Velero, CloudNativePG and an example tenant app |
+| **See a complete platform** you can bring up with one command | [k8s-platform-bootstrap](https://github.com/charlmex/k8s-platform-bootstrap): ArgoCD ApplicationSets across dev, staging and prod, Keycloak SSO, Kyverno with keyless image signature checks, OpenBao with External Secrets, Trivy, Prometheus, Loki, Velero, CloudNativePG and an example tenant app |
 | **Give teams self-service, safely** | [argocd-self-service-platform](https://github.com/charlmex/argocd-self-service-platform): Keycloak groups mapped to Rancher projects and locked-down ArgoCD projects, with CI that logs in as each team and fails on wildcard permissions, cluster-wide access or cross-team bindings |
 | **Learn multi-tenancy step by step** | [k8s-multi-tenancy-lab](https://github.com/charlmex/k8s-multi-tenancy-lab): one cluster, Capsule tenants for dev, test and prod, teams deploying into their own namespaces, Keycloak and LDAP logins, then vcluster for what tenants can't isolate. CI runs the tutorial as written |
 | **Install a healthcare service with Helm** | [helm-charts](https://github.com/charlmex/helm-charts): a published chart for the Snowstorm SNOMED CT terminology server, with an optional MCP server so LLM clients can query SNOMED CT, and Ingress or Traefik IngressRoute routing. Tested on kind under the `restricted` Pod Security level. `helm repo add charlmex https://charlmex.github.io/helm-charts` |
@@ -24,14 +24,19 @@ Everything public here runs. Each Kubernetes project comes up on a laptop with [
 | **Deploy an app to AWS** | [TenantHub-App](https://github.com/charlmex/TenantHub-App): a multi-tenant Node.js API on ECS Fargate behind an ALB and API Gateway, with DynamoDB, SSM Parameter Store, CloudWatch and a GitHub Actions pipeline to ECR. Built during an AWS DevOps bootcamp |
 | **Understand the reasoning** | [platform-engineering-handbook](https://github.com/charlmex/platform-engineering-handbook): architecture decision records, lessons learned and troubleshooting guides from building the projects above |
 
-## Platform security in these repos
+## Security in these projects
 
-- **Supply chain:** images signed keyless with cosign in CI, and Kyverno admits only signed images, pinned to their digest. Charts and tools are pinned and updated through Renovate.
-- **Workload hardening:** the `restricted` Pod Security level, non-root, read-only root filesystems and dropped capabilities, checked by Kyverno and kube-linter.
-- **Network isolation:** default-deny NetworkPolicies, tested in CI from both sides.
-- **Identity and access:** Keycloak SSO with OIDC and LDAP, least-privilege ArgoCD and Rancher projects, and CI that checks the access model doesn't drift.
-- **Secrets:** External Secrets Operator, with nothing sensitive in git.
-- **Tenant isolation:** Capsule and vcluster, with CI that shows what each one does and doesn't isolate.
+| Control | Where to see it |
+|---|---|
+| Keyless image signing in CI, verified at admission | [k8s-platform-bootstrap](https://github.com/charlmex/k8s-platform-bootstrap) (cosign + Kyverno) |
+| Workload hardening: non-root, read-only root FS, no privileged containers, dropped capabilities | [k8s-platform-bootstrap](https://github.com/charlmex/k8s-platform-bootstrap), [helm-charts](https://github.com/charlmex/helm-charts), [Snowstorm-Terminology-Server](https://github.com/charlmex/Snowstorm-Terminology-Server) (`restricted` Pod Security Standard) |
+| Default-deny NetworkPolicies, tested from both sides | [helm-charts](https://github.com/charlmex/helm-charts), [Snowstorm-Terminology-Server](https://github.com/charlmex/Snowstorm-Terminology-Server) |
+| Secrets kept out of git, short-lived database credentials, audited access | [k8s-platform-bootstrap](https://github.com/charlmex/k8s-platform-bootstrap) (OpenBao 3-node Raft cluster with auto-unseal, Kubernetes auth for External Secrets, dynamic Postgres credentials, audit log to Loki), [ADR-0010](https://github.com/charlmex/platform-engineering-handbook/blob/main/docs/architecture/decisions/0010-openbao-as-the-secret-manager.md) |
+| Least-privilege access, checked in CI | [argocd-self-service-platform](https://github.com/charlmex/argocd-self-service-platform) (fails on wildcards, public OIDC clients, cross-team bindings) |
+| Tenant isolation, and what it can't isolate | [k8s-multi-tenancy-lab](https://github.com/charlmex/k8s-multi-tenancy-lab) (Capsule and vcluster) |
+| Vulnerability alerts for fixable critical CVEs | [k8s-platform-bootstrap](https://github.com/charlmex/k8s-platform-bootstrap) (Trivy + Alertmanager) |
+| Tested recovery | [k8s-platform-bootstrap](https://github.com/charlmex/k8s-platform-bootstrap) (backup-and-restore drill on every pull request) |
+| The reasoning behind each control | [platform-engineering-handbook](https://github.com/charlmex/platform-engineering-handbook) (ADRs) |
 
 ## How the projects fit together
 
@@ -54,7 +59,7 @@ flowchart LR
 
 - **Kubernetes:** RKE2, Rancher, kind, Helm, Kustomize, Capsule, vcluster, Longhorn
 - **GitOps and CI/CD:** ArgoCD (app of apps, ApplicationSets, AppProjects), Argo Rollouts, GitLab CI/CD, GitHub Actions, Renovate
-- **Security:** Kyverno, cosign, Trivy, Kubescape, Pod Security Standards, NetworkPolicies, External Secrets
+- **Security:** Kyverno, cosign keyless signing, Trivy, Kubescape, Pod Security Standards, NetworkPolicies, OpenBao, External Secrets; piloting DefectDojo and Dependency-Track
 - **Identity:** Keycloak, OIDC, LDAP, oauth2-proxy, RBAC
 - **Observability:** Prometheus, Alertmanager, Grafana, Loki, Grafana Alloy
 - **Data and backups:** CloudNativePG, Velero, MinIO and S3
@@ -66,7 +71,10 @@ flowchart LR
 
 - Preparing for the **Certified Kubernetes Security Specialist (CKS)** and **AWS Solutions Architect Associate**.
 - Writing the AWS parts of the Terraform lab.
-- Next project: secrets management with **OpenBao** (coming soon).
+
+## Certifications
+
+IBM IT Fundamentals for Cybersecurity Specialization · Cisco Cybersecurity Essentials · Linux Foundation LFS158 Introduction to Kubernetes · Platform Engineering University: Kubernetes Cluster Lifecycle Management
 
 ## Get in touch
 
